@@ -35,6 +35,7 @@ if(SUPERNOVAS_BUILD_COVERAGE)
     add_link_options(--coverage)
   endif()
 endif()
+list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 
 option(
   SUPERNOVAS_BUILD_TESTS
