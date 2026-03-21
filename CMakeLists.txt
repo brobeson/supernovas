@@ -40,6 +40,8 @@ if(SUPERNOVAS_BUILD_COVERAGE)
   endif()
 endif()
 
+add_subdirectory(include)
+
 option(
   SUPERNOVAS_BUILD_TESTS
   "Build the supernovas tests. Default: ${PROJECT_IS_TOP_LEVEL}. Values: { ON, OFF }."

@@ -13,7 +13,6 @@
     <suppressions>
         <suppression>checkersReport</suppression>
         <suppression>missingIncludeSystem</suppression>
-        <suppression>unusedFunction</suppression>
     </suppressions>
     <safe-checks>
         <class-public />

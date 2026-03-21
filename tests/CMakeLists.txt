@@ -3,11 +3,11 @@
 # SPDX-License-Identifier: MIT
 
 include(CPM.cmake)
-CPMAddPackage("gh:catchorg/Catch2@3.16.1")  # cspell:ignore catchorg
+CPMAddPackage("gh:catchorg/Catch2@3.16.1") # cspell:ignore catchorg
 set_target_properties(Catch2 Catch2WithMain PROPERTIES EXPORT_COMPILE_COMMANDS off)
 include("${Catch2_SOURCE_DIR}/extras/Catch.cmake")
 
 add_executable(supernovas.test)
-target_sources(supernovas.test PRIVATE sample_test.cpp)
-target_link_libraries(supernovas.test PRIVATE Catch2::Catch2WithMain)
+target_sources(supernovas.test PRIVATE julian_day_test.cpp)
+target_link_libraries(supernovas.test PRIVATE Catch2::Catch2WithMain supernovas::supernovas)
 catch_discover_tests(supernovas.test ADD_TAGS_AS_LABELS)
