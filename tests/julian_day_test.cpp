@@ -25,6 +25,7 @@ SCENARIO("developers can creat julian_day literals", "[unit]")
 {
   CHECK(0_jd == novas::julian_day{});
   CHECK(2'451'545_jd == novas::julian_day{2'451'545});
+  CHECK(-2'451'545_jd == novas::julian_day{-2'451'545});
 }
 
 SCENARIO("developers can retrieve the raw day number")
@@ -34,4 +35,20 @@ SCENARIO("developers can retrieve the raw day number")
   CHECK((0_jd).day() == 0);
   CHECK((1_jd).day() == 1);
   CHECK(novas::julian_day{-1}.day() == -1);
+}
+
+SCENARIO("developers can negate a julian_day", "[unit]") {
+  GIVEN("a julian_day") {
+    const auto [original, expected]{
+        GENERATE(table<novas::julian_day, novas::julian_day::day_type>(
+            {{0_jd, 0},
+             {1_jd, -1},
+             {novas::julian_day{-1}, 1},
+             {2'147'483'647_jd, -2'147'483'647},
+             {novas::julian_day{-2'147'483'648}, -2'147'483'648}}))};
+    CAPTURE(original, expected);
+    WHEN("the day is negated") {
+      THEN("the new day is correct") { CHECK((-original).day() == expected); }
+    }
+  }
 }
