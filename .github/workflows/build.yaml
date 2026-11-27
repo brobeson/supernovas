@@ -41,8 +41,6 @@ jobs:
             --modified \
       - name: CMake configure
         run: cmake --preset debug --toolchain .github/toolchains/clang.cmake
-        env:
-          CXX: clang++
       - name: Cppcheck # cspell:ignore exitcode
         run: |
           sudo apt-get install cppcheck --yes --no-install-recommends
@@ -56,15 +54,24 @@ jobs:
         run: run-clang-tidy -j $(nproc) -p build/debug
   cppBuild:
     name: Build & Test
-    runs-on: ubuntu-26.04
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        toolchain: [clang, gcc]
+        os: [ubuntu-26.04, windows-2025-vs2026]
+        toolchain: [clang, gcc, default]
         workflow: [debug, release]
+        exclude:
+          - os: ubuntu-26.04
+            toolchain: default
+          - os: windows-2025-vs2026
+            toolchain: clang
+          - os: windows-2025-vs2026
+            toolchain: gcc
     steps:
       - name: Clone the repository
         uses: actions/checkout@v7
       - name: CMake Workflow
         run: cmake --workflow ${{ matrix.workflow }}
         env:
+          CMAKE_GENERATOR: ${{ startsWith(matrix.os, 'ubuntu') && 'Ninja' || 'Visual Studio 18 2026' }}
           CMAKE_TOOLCHAIN_FILE: .github/toolchains/${{ matrix.toolchain }}.cmake

@@ -1,3 +1,15 @@
 # Basic toolchain file to select the GNU compiler.
-set(CMAKE_CXX_COMPILER g++)
-set(CMAKE_C_COMPILER gcc)
+set(
+  CACHE{CMAKE_C_COMPILER}
+  TYPE STRING
+  HELP "GNU C compiler"
+  FORCE
+  VALUE gcc
+)
+set(
+  CACHE{CMAKE_CXX_COMPILER}
+  TYPE STRING
+  HELP "GNU C++ compiler"
+  FORCE
+  VALUE g++
+)
