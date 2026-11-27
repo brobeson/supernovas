@@ -79,3 +79,13 @@ jobs:
         env:
           CMAKE_GENERATOR: ${{ startsWith(matrix.os, 'windows') && 'Visual Studio 18 2026' || 'Ninja' }}
           CMAKE_TOOLCHAIN_FILE: .github/toolchains/${{ matrix.toolchain }}.cmake
+      - name: Test Coverage
+        if: ${{ matrix.toolchain == 'gcc' && matrix.workflow == 'debug' }}
+        run: |
+          pipx install gcovr
+          gcovr --root . build/debug
+      - name: Coverage report # cspell:ignore coverallsapp
+        if: ${{ matrix.toolchain == 'gcc' && matrix.workflow == 'debug' }}
+        uses: coverallsapp/github-action@v2
+        with:
+          file: coverage/coverage.info

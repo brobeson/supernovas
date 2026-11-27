@@ -19,6 +19,22 @@ set(
   HELP "Default value for CXX_STANDARD_REQUIRED target property."
   VALUE on
 )
+option(
+  SUPERNOVAS_BUILD_COVERAGE
+  "Instrument the code to measure test coverage. Default: off. Values: {on, off}."
+  off
+)
+if(SUPERNOVAS_BUILD_COVERAGE)
+  file(MAKE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/coverage")
+  if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    # cspell:ignore fprofile fcoverage
+    add_compile_options(-fprofile-instr-generate -fcoverage-mapping)
+    add_link_options(-fprofile-instr-generate)
+  elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+    add_compile_options(--coverage)
+    add_link_options(--coverage)
+  endif()
+endif()
 
 option(
   SUPERNOVAS_BUILD_TESTS

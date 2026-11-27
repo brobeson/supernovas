@@ -16,7 +16,8 @@
       "description": "Configure a debug build.",
       "inherits": "default",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
+        "CMAKE_BUILD_TYPE": "Debug",
+        "SUPERNOVAS_BUILD_COVERAGE": true
       }
     },
     {
