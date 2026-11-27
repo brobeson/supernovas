@@ -57,10 +57,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-26.04, windows-2025-vs2026]
+        os: [macos-26-intel, ubuntu-26.04, windows-2025-vs2026]
         toolchain: [clang, gcc, default]
         workflow: [debug, release]
         exclude:
+          - os: macos-26-intel
+            toolchain: clang
+          - os: macos-26-intel
+            toolchain: gcc
           - os: ubuntu-26.04
             toolchain: default
           - os: windows-2025-vs2026
@@ -73,5 +77,5 @@ jobs:
       - name: CMake Workflow
         run: cmake --workflow ${{ matrix.workflow }}
         env:
-          CMAKE_GENERATOR: ${{ startsWith(matrix.os, 'ubuntu') && 'Ninja' || 'Visual Studio 18 2026' }}
+          CMAKE_GENERATOR: ${{ startsWith(matrix.os, 'windows') && 'Visual Studio 18 2026' || 'Ninja' }}
           CMAKE_TOOLCHAIN_FILE: .github/toolchains/${{ matrix.toolchain }}.cmake
