@@ -2,7 +2,9 @@
 //
 // SPDX-License-Identifier: MIT
 
-int main()
+#include <catch2/catch_test_macros.hpp>
+
+SCENARIO("A sample test", "[unit]")
 {
-  return 0;
+  CHECK(true);
 }
