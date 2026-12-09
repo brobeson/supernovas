@@ -1,4 +1,8 @@
-#include "supernovas/julian_clock.hpp"
+// Copyright 2026 brobeson. All rights reserved.
+//
+// SPDX-License-Identifier: MIT
+
+#include "supernovas/julian_date.hpp"
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
