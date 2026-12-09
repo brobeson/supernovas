@@ -8,6 +8,6 @@ set_target_properties(Catch2 Catch2WithMain PROPERTIES EXPORT_COMPILE_COMMANDS o
 include("${Catch2_SOURCE_DIR}/extras/Catch.cmake")
 
 add_executable(supernovas.test)
-target_sources(supernovas.test PRIVATE sample_test.cpp)
-target_link_libraries(supernovas.test PRIVATE Catch2::Catch2WithMain)
+target_sources(supernovas.test PRIVATE julian_clock_test.cpp julian_date_test.cpp)
+target_link_libraries(supernovas.test PRIVATE Catch2::Catch2WithMain supernovas::supernovas)
 catch_discover_tests(supernovas.test ADD_TAGS_AS_LABELS)

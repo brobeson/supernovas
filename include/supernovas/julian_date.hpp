@@ -1,5 +1,9 @@
-#ifndef SUPERNOVAS_JULIAN_CLOCK_HPP
-#define SUPERNOVAS_JULIAN_CLOCK_HPP
+// Copyright 2026 brobeson. All rights reserved.
+//
+// SPDX-License-Identifier: MIT
+
+#ifndef SUPERNOVAS_JULIAN_DATE_HPP
+#define SUPERNOVAS_JULIAN_DATE_HPP
 
 #include <chrono>
 
