@@ -1,3 +1,7 @@
+# Copyright 2026 brobeson. All rights reserved.
+#
+# SPDX-License-Identifier: MIT
+
 cmake_minimum_required(VERSION 4.0)
 project(
   supernovas
